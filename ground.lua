@@ -4,7 +4,7 @@ local apm = 40
 local step = 16
 local height = 0.8
 
-local sky_col = {226/225,134/255,183,225}
+local sky_col = {226/255,134/255,183,255}
 local ground_col = {88/255,122/255,24/255}
 
 local mesh

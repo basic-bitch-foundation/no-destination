@@ -18,7 +18,7 @@ end
 
 
 function car.draw()
-    love.graphics.draw(car.img,car.body:getX(),car.body:getY(),0,car.sx,car.sy,car.img:getWidth()/2, car.img:getHeight()/2)
+    love.graphics.draw(car.img,car.body:getX(),car.body:getY(),car.body:getAngle(),car.sx,car.sy,car.img:getWidth()/2, car.img:getHeight()/2)
 end
 
 
@@ -29,10 +29,18 @@ function car.update(dt)
     elseif love.keyboard.isDown("a") then
         car.body:applyForce(-400,0)
     end
+    
 
 
 
 end
+function car.keypressed(key)
+    if key == "w" then
+        car.body:applyLinearImpulse(0,-100)
+    end
+end
+
+
 
 
 

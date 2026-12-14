@@ -26,4 +26,25 @@ function love.draw()
 end
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+function love.keypressed(key)
+    car.keypressed(key)
+
+
+
+
+end
+
+
     
