@@ -4,22 +4,34 @@ local apm = 40
 local step = 16
 local height = 0.8
 
-local sky_col = {226/255,134/255,183,255}
+local sky_col = {226/255,134/255,183/255}
 local ground_col = {88/255,122/255,24/255}
 
 local mesh
 local ground = {}
 
-function ground.load(world)
+
+local body
+local world
+local last
+
+
+function ground.load(world,pos)
     local w, h = love.graphics.getDimensions()
     local points = {}
     local vertices = {}
     love.graphics.setBackgroundColor(sky_col)
+
+    pos = math.floor(pos/step)*step
+    if pos == last then 
+        return 
+    end
+    last  = pos
     
 
 
 
-    for x =0 , math.ceil(w/step)* step, step  do 
+    for x =pos-w , pos+w, step  do 
         local y = h* height +  (love.math.noise(x*frq,seed) - 0.5)* apm
         table.insert(points,x)
         table.insert(points,y)
@@ -29,7 +41,14 @@ function ground.load(world)
     end
 
     mesh = love.graphics.newMesh(vertices,"strip", "static")
-    local body = love.physics.newBody(world,0,0,"static")
+
+
+
+    if body then 
+        body:destroy()
+    end
+    
+    body = love.physics.newBody(world,0,0,"static")
 
     local shape = love.physics.newChainShape(false,points)
     
