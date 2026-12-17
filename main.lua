@@ -4,6 +4,8 @@ local world
 local car  = require("car")
 local camera = require("camera") 
 
+local road = require("road")
+
 
 function love.load()
     love.window.setMode(1280,720)
@@ -21,6 +23,7 @@ function love.update(dt)
     
     world:update(dt)
     camera.update(car.body:getX())
+    road.update()
 
 end
 
@@ -31,6 +34,7 @@ function love.draw()
     ground.draw()
     car.draw()
     camera.detach()
+    road.draw()
 end
 
 
