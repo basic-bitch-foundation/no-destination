@@ -23,7 +23,7 @@ function love.update(dt)
     
     world:update(dt)
     camera.update(car.body:getX())
-    road.update()
+    road.update(camera.x)
 
 end
 
@@ -33,8 +33,8 @@ function love.draw()
     camera.attach()
     ground.draw()
     car.draw()
-    camera.detach()
     road.draw()
+    camera.detach()
 end
 
 
