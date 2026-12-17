@@ -34,8 +34,31 @@ function car.update(dt)
 
 
 end
+function car.ground()
+    for i, contact in ipairs(car.body:getContacts()) do
+        if contact:isTouching() then
+            return true
+        end
+    end
+    return false
+
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function car.keypressed(key)
-    if key == "w" then
+    if key == "w"  and car.ground() then
         car.body:applyLinearImpulse(0,-100)
     end
 end
@@ -45,7 +68,12 @@ end
 
 
 
-return car
 
+
+
+
+
+
+return car
 
 
