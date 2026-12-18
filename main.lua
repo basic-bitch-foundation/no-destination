@@ -18,8 +18,10 @@ function love.load()
 
 end
 function love.update(dt)
-    ground.load(world,car.body:getX())
+
     car.update(dt)
+    
+    ground.load(world,car.body:getX())
     
     world:update(dt)
     camera.update(car.body:getX())

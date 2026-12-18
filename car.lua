@@ -4,7 +4,8 @@ local car = {
     y = 300,
     sx = 1.5,
     sy = 1.5,
-    speed = 250
+    speed = 250,
+    wheel_toll = 5
 
 
     
@@ -24,6 +25,9 @@ end
 
 
 function car.update(dt)
+    if not car.ground() then 
+        return 
+    end
     local vx, vy = car.body:getLinearVelocity()
     
     if love.keyboard.isDown("d") then
@@ -39,9 +43,29 @@ function car.update(dt)
 
 end
 function car.ground()
+    local bottom=car.img:getHeight()*car.sy/2
+
     for i, contact in ipairs(car.body:getContacts()) do
         if contact:isTouching() then
-            return true
+            
+            
+            
+            
+            
+            
+            
+            
+            local points = {contact:getPositions()}
+            for j =1,  #points, 2 do 
+                local x,y =    car.body:getLocalPoint(points[j], points[j+1] )
+
+
+
+                if y >= bottom-car.wheel_toll then
+                    return true
+                end
+
+            end
         end
     end
     return false
