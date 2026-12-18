@@ -6,7 +6,8 @@ local car = {
     sy = 1.5,
     speed = 250,
     wheel_toll = 5,
-    rot = 1
+    rot = 1,
+    toll_x = 0.5
 
 
     
@@ -58,6 +59,7 @@ function car.update(dt)
 end
 function car.ground()
     local bottom=car.img:getHeight()*car.sy/2
+    local side= car.img:getWidth()*car.sx/2*car.toll_x
 
     for i, contact in ipairs(car.body:getContacts()) do
         if contact:isTouching() then
@@ -75,7 +77,7 @@ function car.ground()
 
 
 
-                if y >= bottom-car.wheel_toll then
+                if y >= bottom-car.wheel_toll and mth.abs(x) <= side then
                     return true
                 end
 

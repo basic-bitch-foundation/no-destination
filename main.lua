@@ -22,6 +22,9 @@ function love.load()
 
 end
 function love.update(dt)
+    if love.keyboard.isDown("w") and love.keyboard.isDown("a") and love.keyboard.isDown("d") then 
+        love.event.quit("restart")
+    end
     menu.update(dt)
     if menu.open then
         return 
