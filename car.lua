@@ -3,7 +3,8 @@ local car = {
     x = 400,
     y = 300,
     sx = 1.5,
-    sy = 1.5
+    sy = 1.5,
+    speed = 250
 
 
     
@@ -23,11 +24,14 @@ end
 
 
 function car.update(dt)
+    local vx, vy = car.body:getLinearVelocity()
     
     if love.keyboard.isDown("d") then
-        car.body:applyForce(400,0)
+        car.body:setLinearVelocity(car.speed,vy)
     elseif love.keyboard.isDown("a") then
-        car.body:applyForce(-400,0)
+        car.body:setLinearVelocity(- car.speed,vy)
+    else
+        car.body:setLinearVelocity(0,vy)
     end
     
 

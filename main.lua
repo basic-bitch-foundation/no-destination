@@ -23,7 +23,7 @@ function love.update(dt)
     
     world:update(dt)
     camera.update(car.body:getX())
-    road.update(camera.x)
+    road.update(world,camera.x)
 
 end
 
