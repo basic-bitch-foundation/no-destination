@@ -5,7 +5,8 @@ local car = {
     sx = 1.5,
     sy = 1.5,
     speed = 250,
-    wheel_toll = 5
+    wheel_toll = 5,
+    rot = 1
 
 
     
@@ -26,6 +27,18 @@ end
 
 function car.update(dt)
     if not car.ground() then 
+        if love.keyboard.isDown("d") then
+
+            car.body:setAngularVelocity(car.rot)
+
+        elseif love.keyboard.isDown("a") then
+            car.body:setAngularVelocity(-car.rot)
+        else
+            car.body:setAngularVelocity(0)
+        end
+        
+
+        
         return 
     end
     local vx, vy = car.body:getLinearVelocity()
@@ -33,6 +46,7 @@ function car.update(dt)
     if love.keyboard.isDown("d") then
         car.body:setLinearVelocity(car.speed,vy)
     elseif love.keyboard.isDown("a") then
+        
         car.body:setLinearVelocity(- car.speed,vy)
     else
         car.body:setLinearVelocity(0,vy)
