@@ -7,6 +7,10 @@ local camera = require("camera")
 local road = require("road")
 
 
+
+local menu = require("menu")
+
+
 function love.load()
     love.window.setMode(1280,720)
     love.physics.setMeter(64)
@@ -18,6 +22,10 @@ function love.load()
 
 end
 function love.update(dt)
+    menu.update(dt)
+    if menu.open then
+        return 
+    end
 
     car.update(dt)
     
@@ -37,6 +45,7 @@ function love.draw()
     car.draw()
     road.draw()
     camera.detach()
+    menu.draw()
 end
 
 
@@ -52,12 +61,16 @@ end
 
 
 function love.keypressed(key)
-    car.keypressed(key)
-
-
-
-
+    menu.keypressed(key)
+    if not menu.open then 
+        car.keypressed(key)
+    end
 end
+
+
+
+
+
 
 
     

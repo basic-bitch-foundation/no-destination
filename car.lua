@@ -46,7 +46,7 @@ function car.update(dt)
     if love.keyboard.isDown("d") then
         car.body:setLinearVelocity(car.speed,vy)
     elseif love.keyboard.isDown("a") then
-        
+
         car.body:setLinearVelocity(- car.speed,vy)
     else
         car.body:setLinearVelocity(0,vy)
@@ -101,7 +101,7 @@ end
 
 function car.keypressed(key)
     if key == "w"  and car.ground() then
-        car.body:applyLinearImpulse(0,-100)
+        car.body:applyLinearImpulse(0,-200)
     end
 end
 
