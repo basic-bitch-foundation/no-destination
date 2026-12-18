@@ -77,7 +77,7 @@ function car.ground()
 
 
 
-                if y >= bottom-car.wheel_toll and mth.abs(x) <= side then
+                if y >= bottom-car.wheel_toll and math.abs(x) <= side then
                     return true
                 end
 
